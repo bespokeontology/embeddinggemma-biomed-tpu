@@ -1,0 +1,527 @@
+{
+  "all_ok": true,
+  "checks": {
+    "ast_notebook_hygiene": {
+      "errors": [],
+      "notebooks": [
+        {
+          "cells": 5,
+          "nbformat": 4,
+          "ok": true,
+          "path": "notebooks/embeddinggemma_biomed_tpu_colab.ipynb"
+        }
+      ],
+      "ok": true,
+      "python_files_parsed": 6
+    },
+    "checkpoint_identity": {
+      "bytes": 550965824,
+      "checkpoint_file": "embeddinggemma-biomed-wht128-hlut4-q8.safetensors",
+      "dense_bytes": 66572384,
+      "manifest_packed_compute_bytes": 216628288,
+      "ok": true,
+      "packed_compute_bytes": 216628288,
+      "packed_tensors_bytes": 215841856,
+      "sha256": "186099595b354e1d6c8e7309cea9046a34abe9bfb8b9f8a29d8a4ac0ca56f8ae",
+      "sha512": "a1365cca634cc8ceee1807ef29f4f4a0eed9e9b444e3c89eb26ad8f11f5cf3cb54e752647fa8cd140b7155d4c017dc1af669e899fe9001d0e95f9126dde3ab3d",
+      "tensors": 1067,
+      "token_table_bytes": 268435456
+    },
+    "config_consistency": {
+      "config": "config/tpu_targets.json",
+      "ok": true
+    },
+    "cpp_serializer_parity": {
+      "binary": "bin/eg_sc_parity_test",
+      "ok": true,
+      "result": {
+        "canonical_genes_count": 18080,
+        "canonical_genes_loaded": true,
+        "failures": 0,
+        "fixture_16rows": "Expressed genes: 10. Expression histogram (log1p, bin=0.5): 3.5:1 4.5:2 5.5:3 6.0:2 7.5:2. Genes: 8.36: CD74; 8.18: ACTB; 6.10: CD8A; 6.06: CD3E; 5.97: NOC2L; 5.77: CD3D; 5.66: SAMD11; 4.97: IL7R; 4.68: MS4A1; 3.60: NKG7",
+        "fixture_topn3": "Expressed genes: 10. Expression histogram (log1p, bin=0.5): 3.5:1 4.5:2 5.5:3 6.0:2 7.5:2. Genes: 8.36: CD74; 8.18: ACTB; 6.10: CD8A",
+        "golden_fixture": "Expressed genes: 6. Expression histogram (log1p, bin=0.5): 4.0:2 5.5:1 6.0:2 7.5:1. Genes: 9.03: CD74; 6.44: CD3E, CD3D; 5.63: IL7R; 4.25: MS4A1, NKG7",
+        "golden_fixture_ok": true,
+        "schema": "eg_sc_canonical_serializer_parity_v1"
+      }
+    },
+    "engine_accounting": {
+      "checkpoint": {
+        "checkpoint": "kapitoshkina-ai/EmbeddingGemma-Biomed-WHT128-HLUT4",
+        "checkpoint_bf16_mib": 525.44,
+        "checkpoint_file_bytes": 550965824,
+        "checkpoint_file_mib": 525.442,
+        "dense_bytes": 66572384,
+        "dense_non_output_bytes": 65785952,
+        "header_bytes": 114688,
+        "hlut4_bytes": 85163072,
+        "hlut6_bytes": 39321600,
+        "manifest_packed_compute_bytes": 216628288,
+        "manifest_packed_compute_mib": 206.59,
+        "output_weight_bytes": 786432,
+        "packed_compute_bytes": 216628288,
+        "packed_compute_mib": 206.5928,
+        "packed_tensors_bytes": 215841856,
+        "packed_tensors_mib": 205.8428,
+        "packed_text_bytes": 131465216,
+        "packed_vision_bytes": 85163072,
+        "q8_bytes": 91357184,
+        "resident_weight_bytes": 550849696,
+        "resident_weight_mib": 525.3312,
+        "schema": "embeddinggemma_biomed_tpu_memory_accounting_v1",
+        "tensor_count": 1067,
+        "tensor_payload_bytes": 550849696,
+        "tensor_payload_mib": 525.3312,
+        "token_table_bytes": 268435456,
+        "token_table_mib": 256.0
+      },
+      "ici_weight_traffic_bytes_steady_state": 0,
+      "ok": true,
+      "targets": {
+        "v5e-1": {
+          "accelerator_type": "v5litepod-1",
+          "activation_per_chip_bytes": 1895825408,
+          "activation_per_chip_mib": 1808.0,
+          "batch_aggregate": 4,
+          "batch_per_chip": 4,
+          "checkpoint_file_bytes": 550965824,
+          "chips": 1,
+          "data_parallel": 1,
+          "fits_aggregate": true,
+          "fits_per_chip": true,
+          "hbm_aggregate_bytes": 2446675104,
+          "hbm_aggregate_gib": 2.2786,
+          "hbm_nominal_aggregate_gib": 16.0,
+          "hbm_nominal_per_chip_gib": 16.0,
+          "hbm_per_chip_bytes": 2446675104,
+          "hbm_per_chip_gib": 2.2786,
+          "headroom_per_chip_bytes": 13111843925,
+          "headroom_per_chip_gib": 12.2114,
+          "ici_weight_traffic_bytes_per_request": 0,
+          "ici_weight_traffic_bytes_steady_state": 0,
+          "mxu_tile": "128x128",
+          "packed_compute_bytes": 216628288,
+          "runtime_version": "v2-alpha-tpuv5-lite",
+          "seq_len": 8192,
+          "target": "v5e-1",
+          "vmem_budget_mib": 16,
+          "weight_replication": "full_checkpoint_replica_per_chip",
+          "weights_per_chip_bytes": 550849696,
+          "weights_per_chip_mib": 525.3312,
+          "xla_usable_aggregate_gib": 14.49,
+          "xla_usable_per_chip_gib": 14.49,
+          "zones": [
+            "us-east5-a",
+            "us-west4-a",
+            "europe-west4-a"
+          ]
+        },
+        "v6e-1": {
+          "accelerator_type": "v6e-1",
+          "activation_per_chip_bytes": 7583301632,
+          "activation_per_chip_mib": 7232.0,
+          "batch_aggregate": 16,
+          "batch_per_chip": 16,
+          "checkpoint_file_bytes": 550965824,
+          "chips": 1,
+          "data_parallel": 1,
+          "fits_aggregate": true,
+          "fits_per_chip": true,
+          "hbm_aggregate_bytes": 8134151328,
+          "hbm_aggregate_gib": 7.5755,
+          "hbm_nominal_aggregate_gib": 32.0,
+          "hbm_nominal_per_chip_gib": 32.0,
+          "hbm_per_chip_bytes": 8134151328,
+          "hbm_per_chip_gib": 7.5755,
+          "headroom_per_chip_bytes": 25420280672,
+          "headroom_per_chip_gib": 23.6745,
+          "ici_weight_traffic_bytes_per_request": 0,
+          "ici_weight_traffic_bytes_steady_state": 0,
+          "mxu_tile": "256x256",
+          "packed_compute_bytes": 216628288,
+          "runtime_version": "v2-alpha-tpuv6e",
+          "seq_len": 8192,
+          "target": "v6e-1",
+          "vmem_budget_mib": 128,
+          "weight_replication": "full_checkpoint_replica_per_chip",
+          "weights_per_chip_bytes": 550849696,
+          "weights_per_chip_mib": 525.3312,
+          "xla_usable_aggregate_gib": 31.25,
+          "xla_usable_per_chip_gib": 31.25,
+          "zones": [
+            "us-east5-a",
+            "us-east5-b",
+            "europe-west4-a"
+          ]
+        },
+        "v6e-8": {
+          "accelerator_type": "v6e-8",
+          "activation_per_chip_bytes": 7583301632,
+          "activation_per_chip_mib": 7232.0,
+          "batch_aggregate": 128,
+          "batch_per_chip": 16,
+          "checkpoint_file_bytes": 550965824,
+          "chips": 8,
+          "data_parallel": 8,
+          "fits_aggregate": true,
+          "fits_per_chip": true,
+          "hbm_aggregate_bytes": 65073210624,
+          "hbm_aggregate_gib": 60.6042,
+          "hbm_nominal_aggregate_gib": 256.0,
+          "hbm_nominal_per_chip_gib": 32.0,
+          "hbm_per_chip_bytes": 8134151328,
+          "hbm_per_chip_gib": 7.5755,
+          "headroom_per_chip_bytes": 25420280672,
+          "headroom_per_chip_gib": 23.6745,
+          "ici_weight_traffic_bytes_per_request": 0,
+          "ici_weight_traffic_bytes_steady_state": 0,
+          "mxu_tile": "256x256",
+          "packed_compute_bytes": 216628288,
+          "runtime_version": "v2-alpha-tpuv6e",
+          "seq_len": 8192,
+          "target": "v6e-8",
+          "vmem_budget_mib": 128,
+          "weight_replication": "full_checkpoint_replica_per_chip",
+          "weights_per_chip_bytes": 550849696,
+          "weights_per_chip_mib": 525.3312,
+          "xla_usable_aggregate_gib": 249.94,
+          "xla_usable_per_chip_gib": 31.25,
+          "zones": [
+            "us-east5-a",
+            "europe-west4-a"
+          ]
+        }
+      }
+    },
+    "engine_offline_selftest": {
+      "ok": true,
+      "tests": {
+        "checkpoint_accounting": {
+          "checkpoint_file_bytes": 550965824,
+          "checkpoint_file_mib": 525.442,
+          "ok": true,
+          "packed_compute_bytes": 216628288,
+          "packed_compute_mib": 206.5928,
+          "tensor_count": 1067,
+          "tensor_payload_bytes": 550849696
+        },
+        "mrl_128_rejected": {
+          "ok": true,
+          "trained": [
+            768,
+            512,
+            256
+          ]
+        },
+        "sc_empty_fixture": {
+          "ok": true
+        },
+        "sc_fixture_18080": {
+          "canonical_genes": 18080,
+          "fixture_ok": true,
+          "ok": true,
+          "topn3_ok": true
+        },
+        "sc_golden_fixture": {
+          "actual": "Expressed genes: 6. Expression histogram (log1p, bin=0.5): 4.0:2 5.5:1 6.0:2 7.5:1. Genes: 9.03: CD74; 6.44: CD3E, CD3D; 5.63: IL7R; 4.25: MS4A1, NKG7",
+          "ok": true
+        },
+        "target_accounting": {
+          "all_targets_fit": true,
+          "ok": true,
+          "v5e1_hbm_per_chip_gib": 2.2786,
+          "v6e1_hbm_per_chip_gib": 7.5755,
+          "v6e8_data_parallel": 8,
+          "v6e8_hbm_aggregate_gib": 60.6042,
+          "v6e8_hbm_per_chip_gib": 7.5755,
+          "v6e8_ici_weight_traffic_bytes": 0
+        }
+      }
+    },
+    "fe_guard_selftest": {
+      "ok": true,
+      "tests_passed": 25,
+      "tests_total": 25
+    },
+    "gguf_dequant_parity": {
+      "note": "Cosine between inverse-WHT128 dequantized checkpoint weights and the upstream GGUF BF16 mirrors.",
+      "ok": true,
+      "samples": {
+        "mm_input_proj_hlut4": {
+          "cosine_vs_gguf_bf16": 0.99588955,
+          "format": "hlut4",
+          "ok": true,
+          "shape": [
+            512,
+            768
+          ],
+          "threshold": 0.98
+        },
+        "text_hlut6": {
+          "cosine_vs_gguf_bf16": 0.99970507,
+          "format": "hlut6",
+          "ok": true,
+          "shape": [
+            2048,
+            512
+          ],
+          "threshold": 0.995
+        },
+        "text_q8": {
+          "cosine_vs_gguf_bf16": 0.9999844,
+          "format": "q8",
+          "ok": true,
+          "shape": [
+            1024,
+            512
+          ],
+          "threshold": 0.999
+        },
+        "text_q8_ffn_down": {
+          "cosine_vs_gguf_bf16": 0.99998441,
+          "format": "q8",
+          "ok": true,
+          "shape": [
+            512,
+            2048
+          ],
+          "threshold": 0.999
+        },
+        "vision_hlut4_attn_q": {
+          "cosine_vs_gguf_bf16": 0.99591025,
+          "format": "hlut4",
+          "ok": true,
+          "shape": [
+            768,
+            768
+          ],
+          "threshold": 0.98
+        },
+        "vision_hlut4_ffn_gate": {
+          "cosine_vs_gguf_bf16": 0.99590598,
+          "format": "hlut4",
+          "ok": true,
+          "shape": [
+            3072,
+            768
+          ],
+          "threshold": 0.98
+        }
+      }
+    },
+    "hf_pull_local_stream": {
+      "ok": true,
+      "receipt": {
+        "bytes": 551378360,
+        "elapsed_s": 15.3359,
+        "failed_ranges": 0,
+        "hf_cache_dir_created": false,
+        "hf_hub_disable_telemetry": true,
+        "ranges": 20,
+        "sha256": "186099595b354e1d6c8e7309cea9046a34abe9bfb8b9f8a29d8a4ac0ca56f8ae",
+        "sha256_match": true,
+        "size_match": true,
+        "throughput_mib_s": 34.2878
+      },
+      "scope": "local_network_stream_not_tpu"
+    },
+    "pallas_offline_selftest": {
+      "hlut4_decode": {
+        "decode_max_abs_err": 0.0,
+        "ok": true
+      },
+      "hlut6_decode": {
+        "decode_max_abs_err": 0.0,
+        "ok": true
+      },
+      "matryoshka_fp64": {
+        "dim_128_rejected": true,
+        "neg_zero_canonicalized": true,
+        "ok": true,
+        "shell_norm_abs_err": {
+          "256": 0.0,
+          "512": 0.0,
+          "768": 0.0
+        },
+        "trained_dims_accepted": true
+      },
+      "ok": true,
+      "q8_decode": {
+        "decode_max_abs_err": 0.0,
+        "iwht_wht_roundtrip_max_abs_err": 5.684341886080802e-14,
+        "ok": true
+      },
+      "vision_grid_560": {
+        "grids": {
+          "landscape_1024x768": {
+            "aspect_log_error": 0.012422519998557329,
+            "gx": 27,
+            "gy": 20,
+            "out_height": 960,
+            "out_width": 1296,
+            "soft_tokens": 540
+          },
+          "square_224": {
+            "aspect_log_error": 0.0,
+            "gx": 23,
+            "gy": 23,
+            "out_height": 1104,
+            "out_width": 1104,
+            "soft_tokens": 529
+          },
+          "tall_400x1200": {
+            "aspect_log_error": 0.0,
+            "gx": 13,
+            "gy": 39,
+            "out_height": 1872,
+            "out_width": 624,
+            "soft_tokens": 507
+          },
+          "wide_1200x400": {
+            "aspect_log_error": 0.0,
+            "gx": 39,
+            "gy": 13,
+            "out_height": 624,
+            "out_width": 1872,
+            "soft_tokens": 507
+          }
+        },
+        "ok": true
+      },
+      "vmem_budget": {
+        "ok": true,
+        "v5e_128x128_tile_bytes": 214272,
+        "v5e_budget_bytes": 16777216,
+        "v6e_256x256_tile_bytes": 856576,
+        "v6e_budget_bytes": 134217728
+      },
+      "wht128_isometry": {
+        "forward_matrix_max_abs_err": 0.0,
+        "inverse_roundtrip_max_abs_err": 1.3322676295501878e-15,
+        "kappa2": 1.0,
+        "ok": true,
+        "orthogonality_max_abs_err": 1.1102230246251565e-16
+      }
+    }
+  },
+  "elapsed_s": 3.343,
+  "errors": [],
+  "generated_utc": "2026-12-18T09:44:12Z",
+  "note": "Offline host-CPU checks only. No TPU silicon benchmark was executed. Live TPU receipts are produced only by an actual TPU run.",
+  "schema": "embeddinggemma_biomed_tpu_offline_verification_v1",
+  "silicon_measured": false,
+  "source_file_hashes": {
+    ".gitignore": {
+      "bytes": 197,
+      "sha256": "de32da6e0ac30e72365acf973224fbbe0f268ac552e1b53624970c3ea81697b5",
+      "sha512": "ed6fb8a8d34f595b9199222d848d5c6de846ab34b7313b94d235f42798f7b6eec727746507c0ea73539a191dffa3f461cf3089dc2573c4b54f0ae8e8885a132e"
+    },
+    "CITATION.cff": {
+      "bytes": 2522,
+      "sha256": "ff9fc238cc7b20cb32a093e131da7917366ea39698a6c83e87839883bb6e802c",
+      "sha512": "2ff9505648d5e28c379509f540d786d1330b536cc3753cc885a3bcf75cb19f28a22444756455d4f2e9a95e0118c0b1cc6dc7b66368821689d82d144b1a0a74da"
+    },
+    "GEMINI.md": {
+      "bytes": 10090,
+      "sha256": "01124f17ac95a9baae95ad9aa35fc36580e139cf0b48e413efe450d25eeeb6f9",
+      "sha512": "4c1d0d79e6f27dec8b4a31a6adfb3cea8873a832aa30627d6b1e19ba1b10c977ec3dea0b5bf96aedebdd120e521d819effba71f2134073e5588d99879ef5e4da"
+    },
+    "HAI_DEF_TERMS.md": {
+      "bytes": 2788,
+      "sha256": "6f05b9b7f16f2cafd1136443731d2bbdb18c4c5b8ed93d14fa8c5362c42acc7d",
+      "sha512": "a6baf301fd689a69301815319180e1efdd0c87196e605ac0e149e1c56c65e21f9690e9ed3bc3ae4fb3f5621e0c1140be0537527b3b774c08a654fc8bacf5aaa0"
+    },
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha512": "98f6b79b778f7b0a15415bd750c3a8a097d650511cb4ec8115188e115c47053fe700f578895c097051c9bc3dfb6197c2b13a15de203273e1a3218884f86e90e8"
+    },
+    "Makefile": {
+      "bytes": 3296,
+      "sha256": "50d121f948b7e4a25925c3bcf8181552cbe8e4181ee28f40b63f753426134939",
+      "sha512": "20b831708f915eb481096d372c159708828c9b2b24aa1d36ec762da7cded41d71102d2a5cf2e61b723f0068994a589ba85aa594e0a47f6c967688efc5f623a1a"
+    },
+    "NOTICE": {
+      "bytes": 3719,
+      "sha256": "ab49c9a5f7436903d1c4f661652ac8f37bb7849cb7ac2a545a85da51ae69a80a",
+      "sha512": "679a91933238be698b5217c959bdb4e0f1e690e17730257698836c6d1978bd6f67ffc6432c3c9e58ba729d2e1e3148059ddb0b6048d3601aaca59718845c0fc2"
+    },
+    "config/tpu_targets.json": {
+      "bytes": 1941,
+      "sha256": "79d93529ea77431486265bc149ef9decbb21af962c12a794a1e10f5fc8a31b7e",
+      "sha512": "eddea92acc423bf0c5811651fb9546b1b23a9f9c6768f8c74693762b7c1ce7e66f20208c9a01fcbfa7278538cd7da4401a30728b1150824fc4388481b773e639"
+    },
+    "iso-audit-pack/README_TRACK2.md": {
+      "bytes": 4030,
+      "sha256": "d83c0353ab33db26614e482390f3cb2ed9214dbf647a784315b25ea509f01d1a",
+      "sha512": "7c2ed975990be59240a3d6c2ad220845a82709abc552c6d5f5c3d90aa1da7579751e687b4b731ccb4f8fcf1afed4f2ced75d3df4fbdcc505b7f37420f4dbc88a"
+    },
+    "notebooks/embeddinggemma_biomed_tpu_colab.ipynb": {
+      "bytes": 9755,
+      "sha256": "bbc49b45a4b1ee485045fb6f33a1b3866ec544218c87e82aacd9506be9526069",
+      "sha512": "33de2a9e69e89a7a75a83a518690fcd82370ce68976903d2cdda672a88af3bed37b11f794630020bd11d970645b831f592dc48517cdc3240c48c61b206033179"
+    },
+    "scripts/run_tpu_v6e.sh": {
+      "bytes": 4900,
+      "sha256": "722dc689d8518838dc64a4928330ff705fe4d667867d846747b93a41d12ce564",
+      "sha512": "03112075b6f9c03bb9f8b09e6d46a72db280eb2b148b1086c929cfb05aa1971987fbffd3dbce114e2da3d463b1b136e3d4aa2e43e2599c4fb3ddaa451f531564"
+    },
+    "scripts/teardown_tpu.sh": {
+      "bytes": 1156,
+      "sha256": "8337f035102bc849b65f017ee6ba10cf9d33cdcfe702aeb9c0ec067a54b651a1",
+      "sha512": "549ad5c4c59b3eead19cd8095f3180d2c784c81f144d256e6b7a5ee32fd00bf320f0a06e28c10e952e76eaefce023eda78b6e5d284dcb244e02e6d9dd9956681"
+    },
+    "src/eg_hf_pull.cpp": {
+      "bytes": 32850,
+      "sha256": "925b908510be775c6a5d058333cf3759363fa4c6271314ab5044456f06de6236",
+      "sha512": "0c83027302bca9a48a243095fb8ffa0fe995ed9d880bec6f70ee7451ef2a43788d11f0bd0e5057d910e9b0289db29dfd9731610bd66400d8f2081278088dd4b7"
+    },
+    "src/eg_sc_canonical_serializer.cpp": {
+      "bytes": 9288,
+      "sha256": "bac8d98814e7b01b32c1460185ee42d55890d7cb817eebc15f717c0ebe0c279d",
+      "sha512": "42a67d34730180eed6444e145b5466497763a3b252615d682b5c62e06bf599fd35daf53b24acae648677c750967b31ca6aa3228cccf4ebe0fedacac3ebb69e25"
+    },
+    "src/eg_sc_canonical_serializer.hpp": {
+      "bytes": 2799,
+      "sha256": "0ff2f04649ccaa2d4624100da0e3956fbb519e5c4dbdd0b7c076a8ac715b2b6a",
+      "sha512": "9a693bb897b8b14a5873debba0b2b9ffeb0f5afff1e6bf592a498ee3bfe8f293e379e3241f50a6daa3ffaf3ffb5502890dc00419a517216fba47da4d7a7a2986"
+    },
+    "src/eg_sc_parity_test.cpp": {
+      "bytes": 6950,
+      "sha256": "2d6cc6799d0cd0e2e449aeb7ed9778872a29379d107a14443c5b2e38804415f4",
+      "sha512": "4fb8fac45d1322cfce7fb40157a0d3186c3a1fee6ffb85182091fd7789a8cae61893a3340cb1ca62c82b3e6fd6965091f837677e9f97bfbf785ad31b59cb5ff4"
+    },
+    "tests/eg_ast_check.py": {
+      "bytes": 3825,
+      "sha256": "43521b2207285de697a98e7ff30bac2dda8cb723f00d0b44305edf3d2782487d",
+      "sha512": "47f4085aa998b9fd87f6f1cd6ca86e50f2f0ea9f179dca80a32983fdbbc4fbaf000a1c236c7095018cb21fc92ad54577c828a69679d5fd851c64ea92766a8a5f"
+    },
+    "tests/eg_offline_verify.py": {
+      "bytes": 16506,
+      "sha256": "749c55de3b0cce25a9951def9bd84e694b85c8025fd34943b5ce7cd6d30d926d",
+      "sha512": "32ed90d8a6b3fbacad1894caa10ec2585a38dd09ad68ed0468c3210afb9ee46a99d4ad5854cdc1a6e23e5d2ec15a4223ba2abc4cc51bbbabfd224f521019b56a"
+    },
+    "tests/eg_tpu_fe_selftest.py": {
+      "bytes": 713,
+      "sha256": "b1c29dd3405e92c759e9a4737f88ba339c07d02c540e0f065150a0780e434678",
+      "sha512": "4df54a331a268eefb1cef26d7dea153f75d3be94a4cb229f112f9bb92652b5bf267bff95f789ccd75cd78fbef8b545d1562a1439b2091217c56cbaebb9102ee8"
+    },
+    "tpu/eg_pallas_v6e.py": {
+      "bytes": 63873,
+      "sha256": "a79efffccd3e506ccc410df424d55eb1212a811dabc9f4d982158fc1bc076548",
+      "sha512": "1c01bf81fb8fe1a338564290b82b4ca4a0446c6a29707b90420da6a4a5fddf0528a9ad3c9e8f8743c61c2c16d651f55d95a7819b17d0506503390370f7e71641"
+    },
+    "tpu/eg_tpu_engine.py": {
+      "bytes": 56004,
+      "sha256": "18581683d9bc115d91a120a8c1143e0c8a755fea5c6110307d3187f42c834a0d",
+      "sha512": "8af8f3090971685ccdd88bb55ea1c77ed11c444a5c5e5d1324da6d0c05127eb74a706086fe3767bfd403b8b96b04d4c5b4a720584ee088e7ccd118f8c95db92c"
+    },
+    "tpu/eg_tpu_fe.py": {
+      "bytes": 40968,
+      "sha256": "eb2589ada27a3123d4efcb13aaf26cb08087a4b526ccee921c165a17731bb456",
+      "sha512": "3cb5633e6c4e9b8d1f82a12dbce31eaa24a41ecb45bcac4bdaa04e7c2eaa6b17bd43a1139aa1a916d5d614a90a4bfc0a9ef40b903f794e5af89b4de60e4bb770"
+    }
+  },
+  "tpu_silicon_measurements": "none",
+  "verification_scope": "offline_cpu_plus_local_network_stream"
+}
