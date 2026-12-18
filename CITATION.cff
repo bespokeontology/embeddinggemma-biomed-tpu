@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+title: "embeddinggemma-biomed-tpu: Google Cloud TPU Trillium (v6e-1 / v6e-8) All-HBM and Free Colab (v5e-1) JAX/Pallas Runtime for google/embeddinggemma-biomed WHT128-HLUT4"
+message: "If you use this software, the Pallas WHT128-HLUT4 kernels, or the TPU verification methodology, please cite this release and the upstream google/embeddinggemma-biomed model."
+type: software
+license: Apache-2.0
+version: "v1.0.1-edition-a1-kolmogorov-dumitrescu"
+date-released: "2026-12-18"
+repository-code: "https://github.com/bespokeontology/embeddinggemma-biomed-tpu"
+url: "https://github.com/bespokeontology/embeddinggemma-biomed-tpu/releases/tag/v1.0.1-edition-a1-kolmogorov-dumitrescu"
+authors:
+  - name: "bespoke ontology (the kitchen)"
+  - name: "DeepSeek-V4.1-Flash-1214"
+    affiliation: "Co-Engineering and Verification"
+  - name: "Google DeepMind Gemini (Gemini Carbon & Gemini Neon) & Antigravity"
+keywords:
+  - "embeddinggemma-biomed"
+  - "cloud-tpu"
+  - "trillium-v6e"
+  - "v6e-1"
+  - "v6e-8"
+  - "v5e-1"
+  - "google-colab"
+  - "jax"
+  - "pallas"
+  - "wht128-hlut4"
+  - "matryoshka-representation-learning"
+  - "single-cell-genomics"
+  - "multimodal-embedding"
+  - "applied-ontology"
+  - "nist-fips-205"
+  - "apache-2.0"
+references:
+  - type: software
+    title: "google/embeddinggemma-biomed (HAI-DEF)"
+    authors:
+      - name: "Google Health AI Developer Foundations"
+    url: "https://huggingface.co/google/embeddinggemma-biomed"
+  - type: software
+    title: "kapitoshkina-ai/EmbeddingGemma-Biomed-WHT128-HLUT4 (HAI-DEF derivative)"
+    authors:
+      - name: "bespoke ontology (the kitchen)"
+    url: "https://huggingface.co/kapitoshkina-ai/EmbeddingGemma-Biomed-WHT128-HLUT4"
+abstract: >-
+  Google Cloud TPU Trillium (v6e-1 32 GiB HBM, v6e-8 256 GiB HBM) all-HBM and
+  zero-cost Free Google Colab (v5e-1 16 GiB HBM) JAX / jax.experimental.pallas
+  runtime for google/embeddinggemma-biomed WHT128-HLUT4. Provides a 128 MiB
+  VMEM budget with 256x256 MXU tiles on v6e and 128x128 tiles on v5e, WHT128
+  HLUT4/HLUT6/Q8 dequantization and transform kernels, 24-layer text/single-cell
+  and 16-layer aspect-preserving 560-soft-token vision encoders in BF16,
+  FP64 L2 normalization over trained MRL shells {768,512,256} with hard 128d
+  rejection, a zero-cache /dev/shm HTTP Range streamer with
+  HF_HUB_DISABLE_TELEMETRY=1, a loopback HTTP frontend with bounded-body and
+  validation guards, and offline verification receipts. The repository
+  redistributes zero model weights.

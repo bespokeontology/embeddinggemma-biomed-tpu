@@ -1,0 +1,66 @@
+bespoke ontology (`the kitchen`) — embeddinggemma-biomed-tpu
+Copyright 2026 bespoke ontology (`the kitchen`)
+
+Co-authorship Attribution:
+This software, Cloud TPU / Free Colab runtime, verification suite, and Edition A
+Zero-PII Study Monograph are co-authored by bespoke ontology (`the kitchen`),
+DeepSeek-V4.1-Flash-1214, and Google DeepMind / Gemini (`Gemini Carbon` &
+`Gemini Neon`) & Antigravity.
+
+This product includes a JAX / jax.experimental.pallas Cloud TPU and Free
+Google Colab runtime, a pure-C++17 Hugging Face HTTP Range /dev/shm streamer,
+a pure-C++17 canonical single-cell serializer, and offline verification
+harnesses developed by bespoke ontology (`the kitchen`) in co-engineering
+partnership with DeepSeek-V4.1-Flash-1214 and Google DeepMind / Gemini
+(`Gemini Carbon` & `Gemini Neon`) & Antigravity.
+
+Engine License: Apache License, Version 2.0 (see LICENSE).
+
+Upstream Model & Reference Attribution (Apache-2.0 Section 4(b) Notice):
+- Upstream multimodal biomedical foundation checkpoint:
+  `google/embeddinggemma-biomed` (Health AI Developer Foundations, HAI-DEF
+  Terms of Use: https://developers.google.com/health-ai-developer-foundations/terms).
+  NO upstream Google model weights are redistributed in this repository; users
+  must acquire weights directly from `google/embeddinggemma-biomed` or from the
+  companion quantized derivative
+  `kapitoshkina-ai/EmbeddingGemma-Biomed-WHT128-HLUT4` under HAI-DEF Terms.
+- Upstream reference notebooks & `canonical_genes.tsv` (`18,080` HGNC symbols):
+  `Google-Health/embeddinggemma-biomed` (Apache License, Version 2.0).
+  The Track 2 `fixtures/canonical_genes.tsv` file is a verbatim copy of the
+  upstream 18,080-gene canonical table used by the serializer parity test.
+- Local Track 2 engine modifications and original implementations
+  (`src/eg_hf_pull.cpp`, `src/eg_sc_canonical_serializer.hpp`,
+  `src/eg_sc_canonical_serializer.cpp`, `src/eg_sc_parity_test.cpp`,
+  `tpu/eg_pallas_v6e.py`, `tpu/eg_tpu_engine.py`, `tpu/eg_tpu_fe.py`,
+  `scripts/run_tpu_v6e.sh`, `scripts/teardown_tpu.sh`,
+  `notebooks/embeddinggemma_biomed_tpu_colab.ipynb`, and the offline test
+  harnesses under `tests/`) are licensed strictly under the Apache License,
+  Version 2.0.
+
+Companion Quantized Checkpoint Modification Statement (HAI-DEF Section 3.1(c)):
+The checkpoint artifact `embeddinggemma-biomed-wht128-hlut4-q8.safetensors`
+(`v1.0.1`: `565,121,600 B`, `1067` tensors) published at
+`kapitoshkina-ai/EmbeddingGemma-Biomed-WHT128-HLUT4` is a deterministic
+post-training mathematical derivative of `google/embeddinggemma-biomed`:
+unused `300M`-parameter audio-tower tensors are removed, retaining the active
+`24`-layer text/single-cell and `16`-layer vision backbone (`768d` output,
+trained MRL shells `{768,512,256}`, `128d` rejected); orthonormal signed
+Walsh-Hadamard `WHT128` rotations and `WHT128-Q8` (all 24L text projections
+including Edition A.1 `[FIX-1]` promoted `ffn_gate`/`ffn_up`) + `WHT128-HLUT4`
+(16L vision) quantization produce `230,784,064 B` (`220.09 MiB`) of packed
+compute weights inside the single unsplit `8,192 B` DMA-aligned safetensors shard. No gradient retraining
+or patient-data fine-tuning was performed on the upstream weights. Every
+downstream recipient must comply with the HAI-DEF Terms of Use, the HAI-DEF
+Prohibited Use Policy, and the Section 3.2 pass-through restrictions in
+`HAI_DEF_TERMS.md`.
+
+Runtime & Egress Boundary:
+- `bin_net/eg_hf_pull` is the only Track 2 program that performs outbound
+  network I/O (Hugging Face Hub HTTP Range reads into `/dev/shm`). It is built
+  into `bin_net/`, not `bin/`, and it never creates or writes an HF cache
+  directory (`hf_cache_dir_created = false`, `HF_HUB_DISABLE_TELEMETRY=1`).
+- Offline CLIs in `bin/` perform zero network I/O.
+- The TPU engine and frontend bind only loopback `127.0.0.1` and are intended
+  for ephemeral Cloud TPU VMs or the zero-cost Google Colab TPU runtime.
+- No Cloud TPU VM is provisioned by `make` or `make test`; teardown commands
+  are mandatory in the notebook and in `scripts/run_tpu_v6e.sh`.
