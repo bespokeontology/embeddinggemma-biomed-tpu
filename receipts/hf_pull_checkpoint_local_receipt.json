@@ -1,0 +1,28 @@
+{
+  "schema": "embeddinggemma_biomed_tpu_hf_pull_v1",
+  "repo": "kapitoshkina-ai/EmbeddingGemma-Biomed-WHT128-HLUT4",
+  "revision": "main",
+  "shm_dir": "/dev/shm/eg_pull_full",
+  "primary_file": "embeddinggemma-biomed-wht128-hlut4-q8.safetensors",
+  "bytes": 551378360,
+  "ranges": 20,
+  "sha256": "186099595b354e1d6c8e7309cea9046a34abe9bfb8b9f8a29d8a4ac0ca56f8ae",
+  "expected_sha256": "186099595b354e1d6c8e7309cea9046a34abe9bfb8b9f8a29d8a4ac0ca56f8ae",
+  "sha256_match": true,
+  "size_match": true,
+  "hf_cache_dir_created": false,
+  "hf_hub_disable_telemetry": true,
+  "hf_hub_disable_telemetry_env_preexisting": true,
+  "hf_cache_dir_preexisting": true,
+  "dry_run": false,
+  "network_used": true,
+  "failed_ranges": 0,
+  "elapsed_s": 15.3359,
+  "throughput_mib_s": 34.2878,
+  "files": [
+    {"path": "embeddinggemma-biomed-wht128-hlut4-q8.safetensors", "bytes": 550965824, "status": "downloaded", "sha256": "186099595b354e1d6c8e7309cea9046a34abe9bfb8b9f8a29d8a4ac0ca56f8ae"},
+    {"path": "canonical_genes.tsv", "bytes": 405351, "status": "downloaded", "sha256": "3cd9511ce920b8314fcea679c68281c1ee2d1e243ad4398a0a54ed5c50545b7d"},
+    {"path": "SHA256SUMS.txt", "bytes": 6156, "status": "downloaded", "sha256": "713e13e68276de3f8823e978f6674eb13a29bd8d801712e520fa3e6c09836e45"},
+    {"path": "receipts/gate0_iso5725_metrology.json", "bytes": 1029, "status": "downloaded", "sha256": "a326ce96b57c73336f32c8c82c955198ab858b62db25f8321a99b68f3bc12c14"}
+  ]
+}

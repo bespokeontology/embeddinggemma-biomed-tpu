@@ -1,0 +1,58 @@
+{
+  "schema": "embeddinggemma_biomed_tpu_targets_v1",
+  "note": "Documentation mirror of tpu/eg_tpu_engine.py TARGETS; offline tests check consistency.",
+  "targets": {
+    "v5e-1": {
+      "accelerator_type": "v5litepod-1",
+      "runtime_version": "v2-alpha-tpuv5-lite",
+      "zones": ["us-east5-a", "us-west4-a", "europe-west4-a"],
+      "chips": 1,
+      "hbm_nominal_gib": 16.0,
+      "xla_usable_gib": 14.49,
+      "mxu_tile": "128x128",
+      "vmem_budget_mib": 16,
+      "data_parallel": 1,
+      "default_batch_per_chip": 4
+    },
+    "v6e-1": {
+      "accelerator_type": "v6e-1",
+      "runtime_version": "v2-alpha-tpuv6e",
+      "zones": ["us-east5-a", "us-east5-b", "europe-west4-a"],
+      "chips": 1,
+      "hbm_nominal_gib": 32.0,
+      "xla_usable_gib": 31.25,
+      "mxu_tile": "256x256",
+      "vmem_budget_mib": 128,
+      "data_parallel": 1,
+      "default_batch_per_chip": 16
+    },
+    "v6e-8": {
+      "accelerator_type": "v6e-8",
+      "runtime_version": "v2-alpha-tpuv6e",
+      "zones": ["us-east5-a", "europe-west4-a"],
+      "chips": 8,
+      "hbm_nominal_gib": 256.0,
+      "xla_usable_gib": 249.94,
+      "xla_usable_per_chip_gib": 31.25,
+      "mxu_tile": "256x256",
+      "vmem_budget_mib": 128,
+      "data_parallel": 8,
+      "default_batch_per_chip": 16
+    }
+  },
+  "checkpoint": {
+    "repo": "kapitoshkina-ai/EmbeddingGemma-Biomed-WHT128-HLUT4",
+    "file": "embeddinggemma-biomed-wht128-hlut4-q8.safetensors",
+    "bytes": 565121600,
+    "tensors": 1067,
+    "packed_compute_bytes": 230784064,
+    "trained_mrl_shells": [768, 512, 256],
+    "rejected_mrl_dims": [128],
+    "vision_soft_token_budget": 560
+  },
+  "teardown": {
+    "vm_name": "embeddinggemma-biomed-tpu",
+    "delete_vm": "gcloud compute tpus tpu-vm delete embeddinggemma-biomed-tpu --zone=<zone> --quiet",
+    "delete_queued": "gcloud compute tpus queued-resources delete embeddinggemma-biomed-tpu --zone=<zone> --quiet --force"
+  }
+}
