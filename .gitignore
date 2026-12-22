@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+.local_env
+upstream/
+build/
+bin/
+bin_net/
+*.gguf
+*.safetensors
+*.part*
+*.env
+.env.*
+*.key
+*.pem
+.hf_tok*
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.so
+.ipynb_checkpoints/
